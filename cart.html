@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart Page</title>
+    <style>
+        /* =================== GOOGLE FONTS ========================== */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap');
+
+        /* =================== VARIABLES CSS ========================== */
+        :root {
+            --header-height: 5.5rem;
+            --order-info-height: 3.5rem;
+            --first-color: hsla(15, 60%, 20%);
+            --first-color-opacity: hsla(15, 60%, 20%, 0.4);
+            --second-color: hsla(25, 100%, 60%);
+            --third-color: hsla(10, 100%, 42%);
+            --text-color: hsl(15, 60%, 9%);
+            --body-color: hsl(36, 56%, 91%);
+            --white-color: hsl(0, 0%, 97%);
+            --section-color: hsla(15, 60%, 20%, 0.05);
+            --card-stroke-color: hsla(0, 0%, 55%, 0.15);
+            --card-shadow-color: hsla(0, 0%, 0%, 0.15);
+            --scroll-bar-color: hsl(36, 56%, 81%);
+            --scroll-thumb-color: hsla(25, 100%, 60%, 0.7);
+            --body-font: "Noto Sans TC", sans-serif;
+            --en-font: "Poppins", sans-serif;
+            --h1-font-size: 2rem;
+            --h2-font-size: 1.5rem;
+            --h3-font-size: 1rem;
+            --normal-font-size: 1rem;
+            --small-font-size: 0.813rem;
+            --card-border-radious: 2rem;
+            --button-border-radious: 1rem;
+            --shadow-anime-time: 0.4s;
+        }
+
+        @media screen and (min-width: 1150px) {
+            :root {
+                --h1-font-size: 2.25rem;
+                --h2-font-size: 1.5rem;
+                --h3-font-size: 1.25rem;
+                --normal-font-size: 1.125rem;
+                --small-font-size: 0.813rem;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body,
+        input,
+        textarea,
+        button {
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+        }
+
+        body {
+            background: linear-gradient(90deg, rgb(245, 235, 220) 0%, rgb(245, 235, 220) 100%),
+                linear-gradient(90deg, rgb(247, 247, 247) 0%, rgb(247, 247, 247) 100%);
+            color: var(--text-color);
+        }
+
+        input,
+        button,
+        textarea {
+            border: none;
+            outline: none;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 150%;
+            letter-spacing: 0.1rem;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: middle;
+            font-style: italic;
+            object-fit: cover;
+        }
+
+        .section {
+            padding-block: 3rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin-left: 1.5rem;
+            margin-right: 1.5rem;
+        }
+
+        .main {
+            overflow: clip;
+        }
+
+        .popping-font {
+            color: var(--text-color);
+            font-family: var(--en-font);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cart-page {
+            padding: 2rem 0 3rem;
+        }
+
+        .cart-page__container {
+            margin: 0 auto;
+        }
+
+        .cart-page__intro {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-page__title {
+            font-size: var(--h1-font-size);
+            color: var(--first-color);
+            line-height: 1.2;
+        }
+
+        .cart-page__subtitle {
+            font-size: var(--normal-font-size);
+            color: var(--text-color);
+        }
+
+        .cart-page__content {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .cart-page__main,
+        .cart-page__sidebar {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .card {
+            background-color: var(--white-color);
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 1px var(--card-shadow-color);
+            padding: 1rem;
+        }
+
+        .card--pickup {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .card__pickup-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .pickup-card__icon {
+            flex-shrink: 0;
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .pickup-card__details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            min-width: 0;
+        }
+
+        .pickup-card__row {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .pickup-card__text {
+            font-size: var(--normal-font-size);
+            color: var(--text-color);
+        }
+
+        .pickup-card__button {
+            color: var(--third-color);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            color: var(--first-color);
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--white-color);
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 1px var(--card-shadow-color);
+        }
+
+        .order-item__layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .order-item__image {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 0.5rem;
+            background-color: var(--body-color);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .order-item__content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .order-item__top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .order-item__name {
+            font-size: 1.25rem;
+            color: var(--first-color);
+        }
+
+        .order-item__price {
+            font-size: 1.5rem;
+            color: var(--third-color);
+            font-family: var(--en-font);
+            font-weight: 700;
+        }
+
+        .order-item__details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            color: var(--text-color);
+        }
+
+        .order-item__actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .quantity-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background-color: var(--body-color);
+        }
+
+        .quantity-control__icon {
+            width: 0.875rem;
+            height: 0.875rem;
+        }
+
+        .quantity-control__value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--first-color);
+        }
+
+        .order-item__trash {
+            width: 1rem;
+            height: 1.125rem;
+        }
+
+        .addon-list {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .addon-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+            background-color: var(--white-color);
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 1px var(--card-shadow-color);
+        }
+
+        .addon-card__image {
+            width: 100%;
+            aspect-ratio: 1.25 / 1;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            background-color: var(--body-color);
+        }
+
+        .addon-card__title {
+            font-size: 0.875rem;
+            color: var(--first-color);
+        }
+
+        .addon-card__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .addon-card__price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--third-color);
+        }
+
+        .addon-card__button {
+            padding: 0.25rem 1rem;
+            border-radius: 999px;
+            color: var(--white-color);
+            background-color: var(--third-color);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .textarea-card {
+            padding: 1.25rem;
+        }
+
+        .note__textarea {
+            width: 100%;
+            min-height: 8rem;
+            padding: 0.75rem 0.875rem;
+            border: 1px solid var(--first-color);
+            border-radius: 0.75rem;
+            color: var(--first-color-opacity);
+            background-color: var(--white-color);
+            resize: vertical;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .field {
+            display: block;
+            position: relative;
+            min-height: 4.5rem;
+        }
+
+        .field__label {
+            position: absolute;
+            top: 0.2rem;
+            left: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--first-color);
+            z-index: 2;
+        }
+
+        .field__input {
+            padding: 1.5rem 0.875rem 0.75rem;
+            border: 2px solid var(--first-color);
+            border-radius: 0.5rem;
+            background-color: var(--white-color);
+            color: var(--first-color);
+            width: 100%;
+        }
+
+        .promo-card__form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .promo-card__input {
+            flex: 1;
+            min-width: 0;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--body-color);
+            border-radius: 0.5rem;
+            background-color: var(--white-color);
+            color: var(--first-color-opacity);
+        }
+
+        .promo-card__button,
+        .submit-button {
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.5rem;
+            background-color: var(--first-color);
+            color: var(--white-color);
+            font-weight: 400;
+        }
+
+        .summary-card__row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .summary-card__label {
+            font-weight: 700;
+            color: var(--first-color);
+        }
+
+        .summary-card__value {
+            font-family: var(--en-font);
+            font-weight: 700;
+            color: var(--third-color);
+            font-size: 1.5rem;
+        }
+
+        .payment-options {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 2px solid var(--first-color-opacity);
+            border-radius: 0.5rem;
+            background-color: var(--white-color);
+            position: relative;
+        }
+
+        .payment-option--active {
+            border-color: var(--first-color);
+        }
+
+        .payment-option__icon {
+            width: 2rem;
+            height: 2rem;
+            flex-shrink: 0;
+        }
+
+        .payment-option__label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--first-color-opacity);
+        }
+
+        .payment-option--active .payment-option__label {
+            color: var(--first-color);
+        }
+
+        .payment-option__radio {
+            position: absolute;
+            right: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .submit-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding-block: 1.25rem;
+            font-size: 1.25rem;
+            border-radius: 999px;
+        }
+
+        .submit-button__icon {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        @media screen and (min-width: 768px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            .contact-form {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .order-item__layout {
+                flex-direction: row;
+            }
+        }
+
+        @media screen and (min-width: 968px) {
+            .cart-page__content {
+                grid-template-columns: 1.5fr 0.9fr;
+                align-items: start;
+            }
+
+            .cart-page__sidebar {
+                position: sticky;
+                top: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="main">
+        <section class="section cart-page">
+            <div class="container cart-page__container">
+                <div class="cart-page__intro">
+                    <h1 class="cart-page__title">你的購物車</h1>
+                    <p class="cart-page__subtitle">下單前，請先確認您的餐點以及其他資訊。</p>
+                </div>
+
+                <div class="cart-page__content">
+                    <div class="cart-page__main">
+                        <section class="card card--pickup">
+                            <div class="card__pickup-info">
+                                <img class="pickup-card__icon"
+                                    src="https://www.figma.com/api/mcp/asset/c7852046-02f6-4cb2-a189-861fefd452c1"
+                                    alt="pickup icon" />
+                                <div class="pickup-card__details">
+                                    <div class="pickup-card__row">
+                                        <span class="pickup-card__text">預定地點:</span>
+                                        <span class="pickup-card__text">桃園市中壢區平安路一段144號</span>
+                                    </div>
+                                    <div class="pickup-card__row">
+                                        <img class="quantity-control__icon"
+                                            src="https://www.figma.com/api/mcp/asset/c4448ecb-9033-43ff-9826-5d9e1d7aff9e"
+                                            alt="time icon" />
+                                        <span class="pickup-card__text">2026-06-10 22:17</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="pickup-card__button" type="button">修改</button>
+                        </section>
+
+                        <section class="card">
+                            <h2 class="section-title">餐點明細</h2>
+                            <div class="order-item">
+                                <div class="order-item__layout">
+                                    <div class="order-item__image">
+                                        <img src="https://www.figma.com/api/mcp/asset/d766bbfa-db44-4241-98f84cfc9fa9"
+                                            alt="安格斯牛肉堡" />
+                                    </div>
+                                    <div class="order-item__content">
+                                        <div class="order-item__top">
+                                            <div>
+                                                <h3 class="order-item__name">安格斯牛肉堡</h3>
+                                                <div class="order-item__details">
+                                                    <p>薯條x1</p>
+                                                    <p>可樂(中)x1</p>
+                                                </div>
+                                            </div>
+                                            <div class="order-item__price">$259</div>
+                                        </div>
+                                        <div class="order-item__actions">
+                                            <div class="quantity-control">
+                                                <img class="quantity-control__icon"
+                                                    src="https://www.figma.com/api/mcp/asset/f1ffd8de-7db0-4db8-90ea-6c5d4d96a21c"
+                                                    alt="reduce" />
+                                                <span class="quantity-control__value">1</span>
+                                                <img class="quantity-control__icon"
+                                                    src="https://www.figma.com/api/mcp/asset/85489c4d-4ac2-4295-b09e-1b6c3f6fdc51"
+                                                    alt="increase" />
+                                            </div>
+                                            <img class="order-item__trash"
+                                                src="https://www.figma.com/api/mcp/asset/f2b43c4c-14bb-4fc2-ac02-2322fbf50121"
+                                                alt="delete" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="order-item">
+                                <div class="order-item__layout">
+                                    <div class="order-item__image">
+                                        <img src="https://www.figma.com/api/mcp/asset/d766bbfa-db44-4241-98f84cfc9fa9"
+                                            alt="安格斯牛肉堡" />
+                                    </div>
+                                    <div class="order-item__content">
+                                        <div class="order-item__top">
+                                            <div>
+                                                <h3 class="order-item__name">安格斯牛肉堡</h3>
+                                                <div class="order-item__details">
+                                                    <p>薯條x1</p>
+                                                    <p>可樂(中)x1</p>
+                                                </div>
+                                            </div>
+                                            <div class="order-item__price">$259</div>
+                                        </div>
+                                        <div class="order-item__actions">
+                                            <div class="quantity-control">
+                                                <img class="quantity-control__icon"
+                                                    src="https://www.figma.com/api/mcp/asset/f1ffd8de-7db0-4db8-90ea-6c5d4d96a21c"
+                                                    alt="reduce" />
+                                                <span class="quantity-control__value">1</span>
+                                                <img class="quantity-control__icon"
+                                                    src="https://www.figma.com/api/mcp/asset/85489c4d-4ac2-4295-b09e-1b6c3f6fdc51"
+                                                    alt="increase" />
+                                            </div>
+                                            <img class="order-item__trash"
+                                                src="https://www.figma.com/api/mcp/asset/f2b43c4c-14bb-4fc2-ac02-2322fbf50121"
+                                                alt="delete" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <h2 class="section-title">繼續加點</h2>
+                            <div class="addon-list">
+                                <article class="addon-card">
+                                    <div class="addon-card__image">
+                                        <img src="https://www.figma.com/api/mcp/asset/be5968bc-6c50-48ff-abea-96df9eb266c2"
+                                            alt="薯條" />
+                                    </div>
+                                    <h3 class="addon-card__title">薯條</h3>
+                                    <div class="addon-card__footer">
+                                        <span class="addon-card__price">+$40</span>
+                                        <button class="addon-card__button" type="button">Add</button>
+                                    </div>
+                                </article>
+                                <article class="addon-card">
+                                    <div class="addon-card__image">
+                                        <img src="https://www.figma.com/api/mcp/asset/be5968bc-6c50-48ff-abea-96df9eb266c2"
+                                            alt="薯條" />
+                                    </div>
+                                    <h3 class="addon-card__title">薯條</h3>
+                                    <div class="addon-card__footer">
+                                        <span class="addon-card__price">+$40</span>
+                                        <button class="addon-card__button" type="button">Add</button>
+                                    </div>
+                                </article>
+                                <article class="addon-card">
+                                    <div class="addon-card__image">
+                                        <img src="https://www.figma.com/api/mcp/asset/be5968bc-6c50-48ff-abea-96df9eb266c2"
+                                            alt="薯條" />
+                                    </div>
+                                    <h3 class="addon-card__title">薯條</h3>
+                                    <div class="addon-card__footer">
+                                        <span class="addon-card__price">+$40</span>
+                                        <button class="addon-card__button" type="button">Add</button>
+                                    </div>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="card textarea-card">
+                            <h2 class="section-title">備註</h2>
+                            <textarea class="note__textarea"
+                                placeholder="e.g., Please put the sauce on the side..."></textarea>
+                        </section>
+
+                        <section class="card">
+                            <h2 class="section-title">聯絡資訊</h2>
+                            <div class="contact-form">
+                                <label class="field">
+                                    <span class="field__label">名稱</span>
+                                    <div class="field__input">大帥哥</div>
+                                </label>
+                                <label class="field">
+                                    <span class="field__label">電話</span>
+                                    <div class="field__input">091234567</div>
+                                </label>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="cart-page__sidebar">
+                        <section class="card">
+                            <h2 class="section-title">優惠碼</h2>
+                            <div class="promo-card__form">
+                                <input class="promo-card__input" type="text" placeholder="Enter code" />
+                                <button class="promo-card__button" type="button">Apply</button>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <h2 class="section-title">餐點總計</h2>
+                            <div class="summary-card__row">
+                                <span class="summary-card__label">總計</span>
+                                <span class="summary-card__value">$518</span>
+                            </div>
+                        </section>
+
+                        <section class="card">
+                            <h2 class="section-title">付款方式</h2>
+                            <div class="payment-options">
+                                <label class="payment-option payment-option--active">
+                                    <img class="payment-option__icon"
+                                        src="https://www.figma.com/api/mcp/asset/0996aa4e-6368-4946-9eac-6eb0186ba03f"
+                                        alt="credit card" />
+                                    <span class="payment-option__label">信用卡</span>
+                                    <img class="payment-option__radio"
+                                        src="https://www.figma.com/api/mcp/asset/e2db7dd2-eb2a-4d6b-a0cb-1b89bd1bd942"
+                                        alt="selected" />
+                                </label>
+                                <label class="payment-option">
+                                    <img class="payment-option__icon"
+                                        src="https://www.figma.com/api/mcp/asset/10e4a67b-c520-41cb-a627-9e86c049ee5a"
+                                        alt="Apple Pay" />
+                                    <span class="payment-option__label">Apple Pay</span>
+                                    <img class="payment-option__radio"
+                                        src="https://www.figma.com/api/mcp/asset/e2db7dd2-eb2a-4d6b-a0cb-1b89bd1bd942"
+                                        alt="unselected" />
+                                </label>
+                                <label class="payment-option">
+                                    <img class="payment-option__icon"
+                                        src="https://www.figma.com/api/mcp/asset/85764b8a-11f4-4f3f-9763-f039ab2f0196"
+                                        alt="PayPal" />
+                                    <span class="payment-option__label">PayPal</span>
+                                    <img class="payment-option__radio"
+                                        src="https://www.figma.com/api/mcp/asset/e2db7dd2-eb2a-4d6b-a0cb-1b89bd1bd942"
+                                        alt="unselected" />
+                                </label>
+                            </div>
+                        </section>
+
+                        <button class="submit-button" type="button">
+                            <span>送出</span>
+                            <img class="submit-button__icon"
+                                src="https://www.figma.com/api/mcp/asset/ca2f318b-9479-4e0a-8581-3a0efdaa0ff8"
+                                alt="submit" />
+                        </button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
